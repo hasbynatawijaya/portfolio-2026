@@ -2,10 +2,10 @@
   "name": "hasby-portfolio",
   "version": "1.0.0",
   "type": "module",
-  "description": "Professional brutalist portfolio for Hasby Natawijaya - Senior Frontend Engineer",
+  "description": "Portfolio of Hasby Natawidjaya, Frontend Engineer",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "vite build",
     "preview": "vite preview",
     "type-check": "tsc --noEmit",
     "lint": "eslint . --ext .ts --fix",

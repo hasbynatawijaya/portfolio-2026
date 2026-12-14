@@ -22,19 +22,6 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
       },
       output: {
-        manualChunks: {
-          animations: [
-            './src/components/animations/TextScramble.ts',
-            './src/components/animations/ScrollReveal.ts',
-            './src/components/animations/MagneticButton.ts',
-            './src/components/animations/ParallaxEffect.ts',
-          ],
-          services: [
-            './src/services/ThemeService.ts',
-            './src/services/PerformanceMonitor.ts',
-            './src/services/StorageService.ts',
-          ],
-        },
         chunkFileNames: 'assets/[name]-[hash].js',
         entryFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash].[ext]',

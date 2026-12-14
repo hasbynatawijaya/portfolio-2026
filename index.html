@@ -1,117 +1,636 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hasby Natawidjaya · Frontend Engineer</title>
+<meta name="description" content="Hasby Natawidjaya, Frontend Engineer in Jakarta. 9 years building B2B web products in React, TypeScript and Node.js: travel booking, open finance and telecom.">
+<meta name="author" content="Hasby Natawidjaya">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hasbynatawijaya.github.io/portfolio-2026/">
+<meta property="og:title" content="Hasby Natawidjaya · Frontend Engineer">
+<meta property="og:description" content="Hasby Natawidjaya, Frontend Engineer in Jakarta. 9 years building B2B web products in React, TypeScript and Node.js: travel booking, open finance and telecom.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F2F3F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Crect width='7' height='7' fill='%23171816'/%3E%3Cpath fill='%23F2F3F0' d='M1 1h1v5H1zM2 3h3v1H2zM4 4h1v2H4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Muhammad Hasby Natawidjaya",
+  "alternateName": "Hasby Natawijaya",
+  "jobTitle": "Senior Frontend Engineer",
+  "url": "https://hasbynatawijaya.github.io/portfolio-2026/",
+  "sameAs": [
+    "https://www.linkedin.com/in/hasby-natawijaya-513b9312a",
+    "https://github.com/hasbynatawijaya"
+  ],
+  "email": "mhasbyn@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Jakarta", "addressCountry": "ID" },
+  "knowsAbout": ["React", "Next.js", "TypeScript", "Angular", "Node.js", "WebSockets"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+/* Layout: one 1080px column. Sticky pill header; hero = intro with live chips + status card, then a full-width hand-made pixel headline with sprites perched on its letters; work, story and resume follow in the same column. */
+:root {
+  --bg: #F2F3F0;
+  --panel: #FBFBFA;
+  --ink: #171816;
+  --muted: #696C64;
+  --line: #DCDED7;
+  --chip: #E7E9E3;
+  --accent: #2A44D8;
+  --ok: #1E8C5A;
+  --spr-blue: #3C63F0;
+  --spr-sky: #A9C6FF;
+  --spr-orange: #FF5B36;
+  --spr-white: #FFFFFF;
+  --spr-cup: #ECE6D9;
+  --spr-coffee: #6A4327;
+  --spr-steam: #A3A69E;
+  --spr-green: #1E9B6A;
+  --spr-gold: #E9B62F;
+  --f-name: "Newsreader", Georgia, "Times New Roman", serif;
+  --f-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111210; --panel: #191A18; --ink: #ECEDE7; --muted: #9C9F96;
+    --line: #2B2D29; --chip: #22241F; --accent: #8396FF; --ok: #4CC38A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111210; --panel: #191A18; --ink: #ECEDE7; --muted: #9C9F96;
+  --line: #2B2D29; --chip: #22241F; --accent: #8396FF; --ok: #4CC38A;
+  color-scheme: dark;
+}
 
-    <!-- Primary Meta Tags -->
-    <title>Hasby Natawidjaya - Senior Frontend Engineer</title>
-    <meta
-      name="title"
-      content="Hasby Natawidjaya - Senior Frontend Engineer"
-    />
-    <meta
-      name="description"
-      content="Senior Frontend Engineer with 9 years of experience building B2B web products for fintech, travel tech and telecom. Specialized in React, TypeScript and Next.js."
-    />
-    <meta
-      name="keywords"
-      content="Frontend Engineer, React, TypeScript, JavaScript, Micro-frontends, Performance Optimization, Jakarta, Indonesia"
-    />
-    <meta name="author" content="Hasby Natawidjaya" />
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: 1080px; margin: 0 auto; }
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://hasbynatawijaya.com/" />
-    <meta
-      property="og:title"
-      content="Hasby Natawidjaya - Senior Frontend Engineer"
-    />
-    <meta
-      property="og:description"
-      content="Senior Frontend Engineer with 9 years of experience. Specialized in React, TypeScript and Next.js."
-    />
+/* Header */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.top .wrap {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+  padding-block: 18px;
+}
+.name { font-family: var(--f-name); font-size: 27px; font-weight: 500; letter-spacing: -0.3px; text-decoration: none; justify-self: start; }
+nav.pills {
+  display: flex; gap: 2px; padding: 4px; border-radius: 999px;
+  background: var(--chip); border: 1px solid var(--line);
+}
+nav.pills a {
+  font-size: 14px; text-decoration: none; color: var(--muted);
+  padding: 6px 15px; border-radius: 999px; transition: background .2s, color .2s;
+}
+nav.pills a:hover { color: var(--ink); }
+nav.pills a[aria-current="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.btn {
+  font: 500 14px var(--f-body); color: var(--ink); cursor: pointer;
+  border: 1px solid var(--line); background: var(--chip); border-radius: 999px;
+  padding: 8px 15px; display: inline-flex; align-items: center; gap: 8px; justify-self: end;
+}
+.btn:hover { background: var(--panel); }
+.btn .dots { font-family: var(--f-mono); letter-spacing: 1px; color: var(--muted); }
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://hasbynatawijaya.com/" />
-    <meta
-      property="twitter:title"
-      content="Hasby Natawidjaya - Senior Frontend Engineer"
-    />
-    <meta
-      property="twitter:description"
-      content="Senior Frontend Engineer with 9 years of experience. Specialized in React, TypeScript and Next.js."
-    />
+@media (max-width: 680px) {
+  .top .wrap { grid-template-columns: 1fr auto; }
+  nav.pills { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  nav.pills a { padding: 6px 12px; }
+}
 
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#000000" />
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 32px; align-items: start; padding-block: 64px 0; }
+.intro { font-size: clamp(20px, 2.3vw, 25px); line-height: 1.6; max-width: 31ch; margin: 0; letter-spacing: -0.2px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; vertical-align: 0.12em;
+  font: 500 13px/1 var(--f-mono); color: var(--muted);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 9px 5px 7px; white-space: nowrap;
+}
+.chip b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.chip svg { width: 12px; height: 12px; shape-rendering: crispEdges; }
+.status {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  font-size: 13.5px; line-height: 1.45; overflow: hidden;
+}
+.status .bar {
+  display: flex; align-items: center; gap: 8px; padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+  font: 500 10.5px var(--f-mono); letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted);
+}
+.pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 50%, transparent); animation: pulse 2.4s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.status ul { list-style: none; margin: 0; padding: 10px 12px 12px; display: grid; gap: 6px; }
+.status li { display: grid; grid-template-columns: 64px 1fr; gap: 8px; }
+.status li span:first-child { color: var(--muted); font: 400 12px var(--f-mono); padding-top: 1px; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-block: 40px 0; }
+  .status { max-width: 340px; }
+}
 
-    <!-- Favicon (can be added later) -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+/* Pixel headline */
+.headline { position: relative; margin: 92px 0 0; }
+.headline svg.word { display: block; width: 100%; height: auto; overflow: visible; shape-rendering: crispEdges; cursor: crosshair; touch-action: pan-y; }
+.headline rect.px { fill: var(--ink); transition: fill .5s ease; }
+.headline rect.px.lit { fill: var(--accent); transition: fill .05s; }
+.sprites { position: absolute; inset: 0; pointer-events: none; }
+.sprite {
+  position: absolute; pointer-events: auto; padding: 0; border: 0; background: none; cursor: pointer;
+  transform: translate(-50%, -100%); line-height: 0;
+}
+.sprite svg { display: block; shape-rendering: crispEdges; animation: bob 3.2s ease-in-out infinite; }
+.sprite:nth-child(2) svg { animation-delay: -.8s; }
+.sprite:nth-child(3) svg { animation-delay: -1.6s; }
+.sprite:nth-child(4) svg { animation-delay: -2.4s; }
+.sprite.hop svg { animation: hop .55s cubic-bezier(.3,.7,.4,1); }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+@keyframes hop { 40% { transform: translateY(-14px) rotate(-6deg); } 100% { transform: none; } }
+.tip {
+  position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
+  font: 500 11.5px/1 var(--f-mono); white-space: nowrap; color: var(--panel); background: var(--ink);
+  padding: 6px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.sprite:hover .tip, .sprite:focus-visible .tip { opacity: 1; }
+.cursor-tag {
+  position: absolute; left: 70%; top: 92%;
+  font: 500 10px/1 var(--f-mono); color: var(--spr-white); background: var(--spr-orange);
+  padding: 3px 5px; border-radius: 3px 3px 3px 0; white-space: nowrap;
+}
+.hint { margin: 14px 0 0; font: 400 12px var(--f-mono); color: var(--muted); }
 
-    <!-- Preconnect to important domains -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+/* Scroll progress */
+.progress {
+  position: fixed; right: calc(env(safe-area-inset-right, 0px) + 22px); top: 40%;
+  display: grid; justify-items: end; gap: 8px; font: 500 11px var(--f-mono); color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.progress .track { width: 1px; height: 90px; background: var(--line); position: relative; }
+.progress .fill { position: absolute; inset: 0 0 auto; background: var(--ink); height: 0; }
+@media (max-width: 1180px) { .progress { display: none; } }
 
-    <!-- Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+/* Sections */
+section.block { padding-block: 110px 0; scroll-margin-top: 90px; }
+.eyebrow { font: 500 11px var(--f-mono); letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+h2 { font-family: var(--f-name); font-weight: 400; font-size: clamp(30px, 4vw, 42px); line-height: 1.1; letter-spacing: -0.6px; margin: 0 0 36px; text-wrap: balance; }
+h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.sub { font: 500 11px var(--f-mono); letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
 
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Muhammad Hasby Natawidjaya",
-        "alternateName": "Hasby Natawijaya",
-        "jobTitle": "Senior Frontend Engineer",
-        "url": "https://hasbynatawijaya.com",
-        "sameAs": [
-          "https://www.linkedin.com/in/hasby-natawijaya-513b9312a",
-          "https://github.com/hasbynatawijaya"
-        ],
-        "email": "mhasbyn@gmail.com",
-        "knowsAbout": [
-          "React",
-          "TypeScript",
-          "JavaScript",
-          "Frontend Development",
-          "Micro-frontends",
-          "Performance Optimization",
-          "Next.js",
-          "Angular"
-        ],
-        "workLocation": {
-          "@type": "Place",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Jakarta",
-            "addressCountry": "Indonesia"
-          }
-        }
+.rows { list-style: none; margin: 0 0 64px; padding: 0; border-top: 1px solid var(--line); }
+.rows li {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr) 150px; gap: 20px;
+  padding-block: 20px; border-bottom: 1px solid var(--line);
+}
+.rows .yr { font: 400 13px var(--f-mono); color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.rows p { margin: 4px 0 0; color: var(--muted); max-width: 62ch; }
+.rows .co { font-size: 14px; color: var(--muted); text-align: right; padding-top: 1px; }
+@media (max-width: 680px) {
+  .rows li { grid-template-columns: 1fr; gap: 4px; }
+  .rows .co { text-align: left; order: -1; font: 400 13px var(--f-mono); }
+  .rows .yr { display: none; }
+}
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 10px; min-width: 0;
+}
+.card .stack { font: 400 12px var(--f-mono); color: var(--muted); }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 6px 0 0; padding-top: 14px; border-top: 1px dashed var(--line); }
+.card dt { font: 500 20px var(--f-mono); letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.card dd { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.card a.gh { font: 500 13px var(--f-mono); text-decoration: none; color: var(--accent); }
+.card a.gh:hover { text-decoration: underline; }
+.note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+
+.story { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 760px; }
+.story li { display: grid; grid-template-columns: 80px 18px minmax(0, 1fr); gap: 14px; }
+.story .when { font: 500 14px var(--f-mono); padding-top: 1px; font-variant-numeric: tabular-nums; }
+.story .rail { position: relative; }
+.story .rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.story .rail::after { content: ""; position: absolute; left: calc(50% - 4px); top: 7px; width: 9px; height: 9px; background: var(--ink); }
+.story li:last-child .rail::after { background: var(--accent); }
+.story li:last-child .rail::before { bottom: auto; height: 10px; }
+.story .what { padding-bottom: 30px; }
+.story .what p { margin: 3px 0 0; color: var(--muted); max-width: 60ch; }
+.tag { display: inline-block; margin-left: 8px; font: 500 10.5px var(--f-mono); letter-spacing: .8px; text-transform: uppercase; color: var(--accent); border: 1px solid currentColor; border-radius: 4px; padding: 2px 5px; vertical-align: 2px; }
+@media (max-width: 520px) { .story li { grid-template-columns: 52px 14px minmax(0, 1fr); gap: 10px; } }
+
+.resume { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; }
+.jobs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.jobs li { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.jobs .t { font-weight: 500; }
+.jobs .c { color: var(--muted); font-size: 14px; }
+.jobs .d { font: 400 13px var(--f-mono); color: var(--muted); white-space: nowrap; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.skills { display: grid; gap: 16px; }
+.skills p { margin: 0; font-size: 15px; }
+.skills .sub { margin-bottom: 3px; }
+.ask {
+  margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px;
+}
+.ask p { margin: 0; }
+.ask .addr { font: 500 14px var(--f-mono); user-select: all; }
+@media (max-width: 760px) { .resume { grid-template-columns: 1fr; gap: 36px; } }
+
+footer { padding-block: 100px 40px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 20px; font: 400 13px var(--f-mono); color: var(--muted); }
+footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite svg, .pulse { animation: none !important; }
+  .headline rect.px { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#index" data-nav="index">Hasby</a>
+    <nav class="pills" aria-label="Sections">
+      <a href="#index" data-nav="index" aria-current="true">Index</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#story" data-nav="story">Story</a>
+      <a href="#resume" data-nav="resume">Resume</a>
+    </nav>
+    <button class="btn" type="button" data-copy id="copy-top"><span class="dots">@</span><span class="lbl">Copy email</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="index" style="scroll-margin-top: 90px">
+    <div class="hero">
+      <p class="intro">
+        For
+        <span class="chip" title="Since my first job, September 2017"><svg viewBox="0 0 6 6" aria-hidden="true"><rect x="1" y="0" width="4" height="1" fill="currentColor"/><rect x="0" y="1" width="1" height="4" fill="currentColor"/><rect x="5" y="1" width="1" height="4" fill="currentColor"/><rect x="1" y="5" width="4" height="1" fill="currentColor"/><rect x="2.5" y="1.5" width="1" height="2" fill="currentColor"/><rect x="3" y="3" width="1.5" height="1" fill="currentColor"/></svg><b id="since">9 yrs</b></span>
+        I've built the screens people use to book business trips, link bank accounts and quote telecom deals. I like turning messy business rules into UI that feels obvious. Right now it's
+        <span class="chip"><svg viewBox="0 0 6 6" aria-hidden="true"><rect x="0" y="0" width="6" height="6" fill="var(--spr-gold)"/></svg><b id="clock">--:--</b> in Jakarta</span>.
+      </p>
+      <aside class="status" aria-label="Availability">
+        <div class="bar"><span class="pulse" aria-hidden="true"></span>Open to new roles</div>
+        <ul>
+          <li><span>Role</span><span>Senior Frontend or full-stack TypeScript</span></li>
+          <li><span>Where</span><span>Remote, or relocation with my family</span></li>
+          <li><span>Hours</span><span>UTC+7, overlaps APAC and EU</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="headline" id="headline">
+      <h1 class="sr-only">Hasby Natawidjaya, Frontend Engineer</h1>
+      <svg class="word" id="word" aria-hidden="true"></svg>
+      <div class="sprites" id="sprites"></div>
+    </div>
+    <p class="hint">Move over the letters. Click a sprite.</p>
+  </section>
+
+  <section class="block" id="work">
+    <p class="eyebrow">Work</p>
+    <h2>Things I've shipped</h2>
+
+    <p class="sub">At work</p>
+    <ul class="rows">
+      <li>
+        <span class="yr">2019–2025</span>
+        <div><h3>Travel policy and approvals</h3><p>The front end of TruTrip's main feature. 5+ rule types checked on every booking, out-of-policy reasons shown through search and checkout, and approver screens for single and multi-level chains.</p></div>
+        <span class="co">TruTrip</span>
+      </li>
+      <li>
+        <span class="yr">2022–2025</span>
+        <div><h3>Flight and hotel search</h3><p>One search model over Xabre, Travel Fusion and Agoda, with timeouts and partial results handled so search stays usable. Map clustering for 300–500 hotels per search.</p></div>
+        <span class="co">TruTrip</span>
+      </li>
+      <li>
+        <span class="yr">2025–now</span>
+        <div><h3>Quote features</h3><p>I lead the frontend of my team's quote features, across a new Angular app and the legacy AngularJS app it runs inside.</p></div>
+        <span class="co">CSG International</span>
+      </li>
+      <li>
+        <span class="yr">2022</span>
+        <div><h3>The Brick widget</h3><p>The embeddable flow Brick's API clients put in their own apps, so people can link accounts at 20+ banks, e-wallets and e-commerce platforms.</p></div>
+        <span class="co">Brick</span>
+      </li>
+      <li>
+        <span class="yr">2018–2019</span>
+        <div><h3>Payuung.com</h3><p>An employee benefits platform built from scratch in Next.js. 2,000+ users moved over from the old system, launched at Tech in Asia 2019.</p></div>
+        <span class="co">Gadjian</span>
+      </li>
+    </ul>
+
+    <p class="sub">Side projects</p>
+    <div class="cards">
+      <article class="card">
+        <h3>Live Board</h3>
+        <span class="stack">React · Node.js · WebSockets · Yjs</span>
+        <p>A real-time board with live cursors and offline editing. My own WebSocket server and reconnecting client, with backoff, heartbeats and crash-safe snapshots.</p>
+        <dl>
+          <div><dt>3.8–4.4 ms</dt><dd>p50 edit latency, 20 clients</dd></div>
+          <div><dt>&lt; 4 s</dt><dd>resync after the server is killed</dd></div>
+        </dl>
+        <a class="gh" href="https://github.com/hasbynatawijaya/live-board">github.com/…/live-board →</a>
+      </article>
+      <article class="card">
+        <h3>Schema Form Builder</h3>
+        <span class="stack">React · Zod · dnd-kit</span>
+        <p>Drag-and-drop form builder, by mouse or keyboard, that outputs a JSON schema. Plus a small renderer with conditional fields and accessible errors.</p>
+        <dl>
+          <div><dt>2.9 kB</dt><dd>renderer, gzipped</dd></div>
+          <div><dt>0</dt><dd>axe accessibility violations</dd></div>
+        </dl>
+        <a class="gh" href="https://github.com/hasbynatawijaya/schema-form-builder">github.com/…/schema-form-builder →</a>
+      </article>
+      <article class="card">
+        <h3>UI Guard</h3>
+        <span class="stack">TypeScript compiler API · GitHub Actions</span>
+        <p>A pull request reviewer for React and CSS. 14 rules for accessibility, design tokens and performance, reporting only on changed lines.</p>
+        <dl>
+          <div><dt>20 / 28</dt><dd>seeded defects found</dd></div>
+          <div><dt>0</dt><dd>false positives</dd></div>
+        </dl>
+        <a class="gh" href="https://github.com/hasbynatawijaya/ui-guard">github.com/…/ui-guard →</a>
+      </article>
+    </div>
+    <p class="note">Numbers are measured locally. Each README explains how.</p>
+  </section>
+
+  <section class="block" id="story">
+    <p class="eyebrow">Story</p>
+    <h2>From SQL Server to the first frontend hire, and back again</h2>
+    <ol class="story">
+      <li><span class="when">2017</span><span class="rail"></span><div class="what"><h3>Emerio</h3><p>Started at a consultancy, building ASP.NET and SQL Server apps for Toyota Astra and Maybank.</p></div></li>
+      <li><span class="when">2018</span><span class="rail"></span><div class="what"><h3>Gadjian</h3><p>Moved to the frontend. Built Payuung.com, the company's first Next.js app, and launched it at Tech in Asia 2019.</p></div></li>
+      <li><span class="when">2019</span><span class="rail"></span><div class="what"><h3>TruTrip</h3><p>First frontend hire at a corporate travel startup. Built the booking app from zero and shipped the MVP that launched with its first paying clients.</p></div></li>
+      <li><span class="when">2022</span><span class="rail"></span><div class="what"><h3>Brick</h3><p>Open finance. Built the account-linking widget, the client portal and an operations dashboard, until the 2022 layoffs.</p></div></li>
+      <li><span class="when">2022</span><span class="rail"></span><div class="what"><h3>TruTrip, again <span class="tag">Rehired</span></h3><p>I asked my former manager if I could come back, and he said yes. Led features end to end, shipping every two weeks, on a product handling 100+ business bookings a week.</p></div></li>
+      <li><span class="when">2025</span><span class="rail"></span><div class="what"><h3>CSG International</h3><p>Senior Frontend Engineer on enterprise telecom software. I lead the frontend of my team's quote features and maintain the team's Node.js service.</p></div></li>
+      <li><span class="when">Next</span><span class="rail"></span><div class="what"><h3>A product team, remote or abroad</h3><p>Frontend or full-stack TypeScript, close to the people who use what I build.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="block" id="resume">
+    <p class="eyebrow">Resume</p>
+    <h2>The short version</h2>
+    <div class="resume">
+      <ul class="jobs">
+        <li><div><div class="t">Senior Frontend Engineer</div><div class="c">CSG International</div></div><span class="d">2025–now</span></li>
+        <li><div><div class="t">Frontend Engineer (rehired)</div><div class="c">TruTrip</div></div><span class="d">2022–2025</span></li>
+        <li><div><div class="t">Frontend Engineer</div><div class="c">Brick</div></div><span class="d">2022</span></li>
+        <li><div><div class="t">Founding Frontend Engineer</div><div class="c">TruTrip</div></div><span class="d">2019–2021</span></li>
+        <li><div><div class="t">Frontend Engineer</div><div class="c">Gadjian</div></div><span class="d">2018–2019</span></li>
+        <li><div><div class="t">Software Engineer</div><div class="c">Emerio Indonesia</div></div><span class="d">2017–2018</span></li>
+      </ul>
+      <div class="skills">
+        <div><p class="sub">Frontend</p><p>React, Next.js, Angular, React Native, Redux, React Query, RxJS, Tailwind CSS</p></div>
+        <div><p class="sub">Backend</p><p>Node.js, Express, REST API design, GraphQL, WebSockets, SQL Server</p></div>
+        <div><p class="sub">Tooling</p><p>TypeScript, Jest, Vitest, Playwright, Docker, CI/CD, Vite</p></div>
+        <div><p class="sub">Education</p><p>BSc Information Systems, Trilogi University<br>Diploma in Software Engineering, CCIT Universitas Indonesia</p></div>
+      </div>
+    </div>
+    <div class="ask">
+      <p>Want the full CV as a PDF? Email me at <span class="addr">mhasbyn@gmail.com</span></p>
+      <button class="btn" type="button" data-copy id="copy-ask"><span class="dots">@</span><span class="lbl">Copy email</span></button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Hasby Natawidjaya · Jakarta, Indonesia</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/hasbynatawijaya">GitHub</a>
+      <a href="https://www.linkedin.com/in/hasby-natawijaya-513b9312a">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="progress" aria-hidden="true"><span id="pct">0%</span><div class="track"><div class="fill" id="fill"></div></div></div>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 5x9 bitmap glyphs: rows 0-6 cap height, baseline at row 6, rows 7-8 descender.
+  const G = {
+    F: ["#####","#....","#....","####.","#....","#....","#....",".....","....."],
+    r: [".....",".....","#.##.","##..#","#....","#....","#....",".....","....."],
+    o: [".....",".....",".###.","#...#","#...#","#...#",".###.",".....","....."],
+    n: [".....",".....","#.##.","##..#","#...#","#...#","#...#",".....","....."],
+    t: [".#...",".#...","####.",".#...",".#...",".#..#","..##.",".....","....."],
+    e: [".....",".....",".###.","#...#","#####","#....",".####",".....","....."],
+    d: ["....#","....#",".####","#...#","#...#","#..##",".##.#",".....","....."],
+    E: ["#####","#....","#....","####.","#....","#....","#####",".....","....."],
+    g: [".....",".....",".####","#...#","#...#","#...#",".####","....#",".###."],
+    i: ["..#..",".....",".##..","..#..","..#..","..#..",".###.",".....","....."],
+  };
+  const WORDS = ["Frontend", "Engineer"];
+  const ADV = 6, SPACE = 3, ROWS = 9, LINE_GAP = 4;
+
+  const SPRITES = [
+    { word: 0, ch: 0, dx: 1, label: "Booking flows at TruTrip",
+      pal: { a: "var(--spr-blue)", b: "var(--spr-sky)" },
+      px: ["aa..........","aaa.........","aaaaaaaaab..",".aaaaaaaaaaa","....aaa.....","...aaa......"] },
+    { word: 0, ch: 4, dx: 2, label: "Live cursors in Live Board", tag: "you",
+      pal: { k: "var(--spr-orange)", w: "var(--spr-white)" },
+      px: ["k.......","kk......","kwk.....","kwwk....","kwwwk...","kwwwwk..","kwwwwwk.","kwwwkkkk","kwkwk...","kk.kwk..","....kk.."] },
+    { word: 1, ch: 0, dx: 1.5, label: "Kopi in Jakarta, UTC+7",
+      pal: { c: "var(--spr-cup)", d: "var(--spr-coffee)", s: "var(--spr-steam)" },
+      px: [".s..s....","..s..s...","ccccccc..","cdddddcc.","cdddddc.c","cdddddcc.",".ccccc..."] },
+    { word: 1, ch: 3, dx: 0, label: "Bank linking at Brick",
+      pal: { g: "var(--spr-green)", y: "var(--spr-gold)", w: "var(--spr-white)" },
+      px: ["gggggggggg","gyyggggggg","gyyggggggg","gggggggggg","gwwgwwgwwg","gggggggggg"] },
+  ];
+
+  const NS = "http://www.w3.org/2000/svg";
+  const wrap = document.getElementById("headline");
+  const svg = document.getElementById("word");
+  const layer = document.getElementById("sprites");
+  let rects = [], boxes = {}, W = 0, H = 0, lastLines = 0;
+
+  function pixelSVG(rows, pal) {
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", `0 0 ${rows[0].length} ${rows.length}`);
+    s.setAttribute("aria-hidden", "true");
+    rows.forEach((row, y) => [...row].forEach((c, x) => {
+      if (c === ".") return;
+      const r = document.createElementNS(NS, "rect");
+      r.setAttribute("x", x); r.setAttribute("y", y);
+      r.setAttribute("width", 1.02); r.setAttribute("height", 1.02);
+      r.setAttribute("fill", pal[c]);
+      s.appendChild(r);
+    }));
+    return s;
+  }
+
+  function build() {
+    const lines = wrap.clientWidth < 720 ? WORDS.map(w => [w]) : [WORDS];
+    if (lines.length === lastLines) return place();
+    lastLines = lines.length;
+    svg.replaceChildren(); rects = []; boxes = {};
+    let maxW = 0;
+    lines.forEach((words, li) => {
+      let x = 0;
+      const y0 = li * (ROWS + LINE_GAP);
+      words.forEach((word, wi) => {
+        const wIdx = WORDS.indexOf(word);
+        [...word].forEach((ch, ci) => {
+          const g = G[ch];
+          const top = g.findIndex(r => r.includes("#"));
+          boxes[`${wIdx}:${ci}`] = { x, y: y0 + top };
+          g.forEach((row, ry) => [...row].forEach((c, rx) => {
+            if (c !== "#") return;
+            const r = document.createElementNS(NS, "rect");
+            r.setAttribute("class", "px");
+            r.setAttribute("x", x + rx); r.setAttribute("y", y0 + ry);
+            r.setAttribute("width", 1.02); r.setAttribute("height", 1.02);
+            svg.appendChild(r);
+            rects.push({ el: r, cx: x + rx + .5, cy: y0 + ry + .5, t: 0 });
+          }));
+          x += ADV;
+        });
+        if (wi < words.length - 1) x += SPACE;
+      });
+      maxW = Math.max(maxW, x - 1);
+    });
+    W = maxW; H = lines.length * ROWS + (lines.length - 1) * LINE_GAP;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    layer.replaceChildren();
+    SPRITES.forEach(sp => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "sprite"; b.setAttribute("aria-label", sp.label);
+      b.dataset.k = `${sp.word}:${sp.ch}`; b.dataset.dx = sp.dx;
+      b.dataset.cols = sp.px[0].length;
+      b.appendChild(pixelSVG(sp.px, sp.pal));
+      if (sp.tag) { const t = document.createElement("span"); t.className = "cursor-tag"; t.textContent = sp.tag; b.appendChild(t); }
+      const tip = document.createElement("span"); tip.className = "tip"; tip.textContent = sp.label; b.appendChild(tip);
+      b.addEventListener("click", () => {
+        if (reduce) return;
+        b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop");
+      });
+      layer.appendChild(b);
+    });
+    place();
+  }
+
+  function place() {
+    const cell = svg.clientWidth / W;
+    layer.querySelectorAll(".sprite").forEach(b => {
+      const box = boxes[b.dataset.k];
+      const cx = box.x + 2.5 + Number(b.dataset.dx);
+      b.style.left = (cx / W * 100) + "%";
+      b.style.top = `calc(${box.y / H * 100}% - ${cell * 0.15}px)`;
+      b.querySelector("svg").style.width = (Number(b.dataset.cols) * cell * 0.55) + "px";
+    });
+  }
+
+  // Pixels near the pointer light up in the accent colour, then fade back.
+  function paint(e) {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const m = svg.getScreenCTM(); if (!m) return;
+    const p = pt.matrixTransform(m.inverse());
+    const now = performance.now();
+    for (const r of rects) {
+      if ((r.cx - p.x) ** 2 + (r.cy - p.y) ** 2 < 6.5) {
+        r.el.classList.add("lit"); r.t = now;
       }
-    </script>
-  </head>
-  <body>
-    <!-- Header Container -->
-    <div id="header"></div>
+    }
+    scheduleFade();
+  }
+  let fadeTimer = 0;
+  function scheduleFade() {
+    if (fadeTimer) return;
+    fadeTimer = setTimeout(function tick() {
+      const now = performance.now(); let any = false;
+      for (const r of rects) {
+        if (!r.t) continue;
+        if (now - r.t > 450) { r.el.classList.remove("lit"); r.t = 0; } else any = true;
+      }
+      fadeTimer = any ? setTimeout(tick, 120) : 0;
+    }, 120);
+  }
+  svg.addEventListener("pointermove", paint);
 
-    <!-- Main App Container -->
-    <main id="app" class="pt-20">
-      <!-- Router will render pages here -->
-      <div class="loading">Loading...</div>
-    </main>
+  build();
+  new ResizeObserver(build).observe(wrap);
 
-    <!-- Footer Container -->
-    <div id="footer"></div>
+  // Live chips
+  const clock = document.getElementById("clock");
+  const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" });
+  const tickClock = () => { clock.textContent = fmt.format(new Date()); };
+  tickClock(); setInterval(tickClock, 20000);
+  const since = document.getElementById("since");
+  const start = new Date(2017, 8, 1), now = new Date();
+  const months = (now.getFullYear() - start.getFullYear()) * 12 + now.getMonth() - start.getMonth();
+  since.textContent = `${Math.floor(months / 12)} yrs ${months % 12} mo`;
 
-    <!-- Performance Metrics Container -->
-    <div id="performance-metrics"></div>
+  // Copy email
+  const EMAIL = "mhasbyn@gmail.com";
+  document.querySelectorAll("[data-copy]").forEach(btn => {
+    const lbl = btn.querySelector(".lbl");
+    btn.addEventListener("click", () => {
+      const done = text => { lbl.textContent = text; setTimeout(() => { lbl.textContent = "Copy email"; }, 1800); };
+      try {
+        navigator.clipboard.writeText(EMAIL).then(() => done("Copied"), () => done(EMAIL));
+      } catch { done(EMAIL); }
+    });
+  });
 
-    <!-- Main Application Script -->
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+  // Nav: smooth scroll and active pill
+  const ids = ["index", "work", "story", "resume"];
+  document.querySelectorAll("[data-nav]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    document.getElementById(a.dataset.nav).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }));
+  const pills = [...document.querySelectorAll("nav.pills a")];
+  const setActive = id => pills.forEach(p => p.setAttribute("aria-current", String(p.dataset.nav === id)));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  ids.forEach(id => io.observe(document.getElementById(id)));
+  const hash = location.hash.slice(1);
+  if (ids.includes(hash) && hash !== "index") document.getElementById(hash).scrollIntoView();
+
+  // Scroll progress
+  const pct = document.getElementById("pct"), fill = document.getElementById("fill");
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const v = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    pct.textContent = Math.round(v * 100) + "%";
+    fill.style.height = (v * 100) + "%";
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+})();
+</script>
+
+</body>
 </html>
